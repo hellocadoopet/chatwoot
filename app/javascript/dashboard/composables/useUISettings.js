@@ -4,6 +4,7 @@ import wootConstants from 'dashboard/constants/globals';
 
 export const DEFAULT_CONVERSATION_SIDEBAR_ITEMS_ORDER = Object.freeze([
   { name: 'client_info' },
+  { name: 'purchase_history' },
   { name: 'conversation_actions' },
   { name: 'macros' },
   { name: 'conversation_info' },
@@ -48,9 +49,16 @@ const useConversationSidebarItemsOrder = uiSettings => {
     // If the sidebar order doesn't have the new elements, then add them to the list.
     DEFAULT_CONVERSATION_SIDEBAR_ITEMS_ORDER.forEach(item => {
       if (!itemsOrderCopy.find(i => i.name === item.name)) {
-        // Client info is the main section, so it starts at the top for people with a saved order.
-        if (item.name === 'client_info') itemsOrderCopy.unshift(item);
-        else itemsOrderCopy.push(item);
+        // Client info is the main section, so it starts at the top for people with a saved order;
+        // purchase history goes right after it.
+        if (item.name === 'client_info') {
+          itemsOrderCopy.unshift(item);
+        } else if (item.name === 'purchase_history') {
+          const at = itemsOrderCopy.findIndex(i => i.name === 'client_info');
+          itemsOrderCopy.splice(at + 1, 0, item);
+        } else {
+          itemsOrderCopy.push(item);
+        }
       }
     });
     return itemsOrderCopy;
