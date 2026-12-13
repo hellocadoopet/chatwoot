@@ -101,15 +101,42 @@
       "SAVED": "Client info saved",
       "SAVE_ERROR": "Could not save. Please try again.",
       "ADDRESS": "Address",
-      "ADDRESS_PLACEHOLDER": "Delivery address",
-      "PURCHASES": "Purchase records",
-      "ADD_PURCHASE": "+ Add purchase",
-      "NO_PURCHASES": "No purchases yet",
-      "PURCHASE_SUMMARY": "{count} purchase · {total} total | {count} purchases · {total} total",
-      "PURCHASE_ITEM": "What they bought, e.g. Combo A",
-      "PURCHASE_AMOUNT": "Amount (RM)",
-      "SAVE_PURCHASE": "Save purchase",
-      "REMOVE_PURCHASE": "Remove"
+      "ADDRESS_PLACEHOLDER": "Delivery address"
+    },
+    "PURCHASES": {
+      "TITLE": "Purchase history",
+      "EMPTY": "No purchases yet",
+      "ADD": "+ Add purchase",
+      "SUMMARY": "{count} purchase · {total} total | {count} purchases · {total} total",
+      "ITEM": "What they bought, e.g. Combo A",
+      "QUANTITY": "Qty",
+      "AMOUNT": "Total (RM)",
+      "PAYMENT": "Payment",
+      "STATUS": "Status",
+      "DATE": "Date",
+      "TRACKING": "Tracking no.",
+      "TRACKING_PLACEHOLDER": "Optional",
+      "SAVE": "Save purchase",
+      "UPDATE": "Update purchase",
+      "CANCEL": "Cancel",
+      "REMOVE": "Remove",
+      "EDIT_HINT": "Click to edit",
+      "SAVED": "Purchase saved",
+      "SAVE_ERROR": "Could not save the purchase. Please try again.",
+      "PAYMENT_METHODS": {
+        "COD": "COD",
+        "BANK_TRANSFER": "Bank transfer",
+        "SHOPEE": "Shopee",
+        "CASH": "Cash",
+        "OTHER": "Other"
+      },
+      "STATUSES": {
+        "UNPAID": "Unpaid",
+        "PAID": "Paid",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered"
+      },
+      "QTY_ITEM": "{quantity} × {item}"
     }
   },
   "EDIT_CONTACT": {
@@ -738,6 +765,7 @@
       "SENT": "Sent"
     },
     "PIC_ALL": "All PICs",
-    "PIC_ME": "My customers"
+    "PIC_ME": "My customers",
+    "TOTAL_SPENT": "Total spent"
   }
 }

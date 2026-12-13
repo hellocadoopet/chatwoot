@@ -7,6 +7,10 @@ import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 import PipelineAPI from 'dashboard/api/pipeline';
+import {
+  formatRM,
+  purchaseTotal,
+} from 'dashboard/routes/dashboard/conversation/contact/purchases';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
@@ -189,7 +193,8 @@ onMounted(() => {
                 <div
                   v-if="
                     element.additional_attributes?.pic_user_id ||
-                    followUp(element)
+                    followUp(element) ||
+                    element.additional_attributes?.purchases?.length
                   "
                   class="flex flex-wrap items-center gap-1.5 mt-1.5"
                 >
@@ -212,6 +217,18 @@ onMounted(() => {
                   >
                     <span class="i-lucide-calendar-clock size-3" />
                     {{ followUp(element).label }}
+                  </span>
+                  <span
+                    v-if="element.additional_attributes?.purchases?.length"
+                    class="inline-flex items-center gap-1 px-1.5 rounded text-xs bg-n-teal-3 text-n-teal-11"
+                    :title="t('PIPELINE.TOTAL_SPENT')"
+                  >
+                    <span class="i-lucide-shopping-bag size-3" />
+                    {{
+                      formatRM(
+                        purchaseTotal(element.additional_attributes.purchases)
+                      )
+                    }}
                   </span>
                 </div>
               </div>

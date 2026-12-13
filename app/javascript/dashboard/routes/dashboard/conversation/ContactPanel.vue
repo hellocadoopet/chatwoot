@@ -16,6 +16,7 @@ import ConversationParticipant from './ConversationParticipant.vue';
 import ContactInfo from './contact/ContactInfo.vue';
 import AiAgentCard from './contact/AiAgentCard.vue';
 import ClientInfo from './contact/ClientInfo.vue';
+import PurchaseHistory from './contact/PurchaseHistory.vue';
 import ContactNotes from './contact/ContactNotes.vue';
 import ConversationInfo from './ConversationInfo.vue';
 import CustomAttributes from './customAttributes/CustomAttributes.vue';
@@ -174,6 +175,17 @@ onMounted(() => {
               "
             >
               <ClientInfo :contact="contact" />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'purchase_history'">
+            <AccordionItem
+              :title="$t('CONTACT_PANEL.PURCHASES.TITLE')"
+              :is-open="isContactSidebarItemOpen('is_purchase_history_open')"
+              @toggle="
+                value => toggleSidebarUIState('is_purchase_history_open', value)
+              "
+            >
+              <PurchaseHistory :contact="contact" />
             </AccordionItem>
           </div>
           <div

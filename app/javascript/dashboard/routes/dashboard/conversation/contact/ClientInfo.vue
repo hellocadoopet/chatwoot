@@ -38,22 +38,6 @@ watch(
   { immediate: true }
 );
 
-// Purchase records: [{ date: 'YYYY-MM-DD', item, amount }], newest first, in additional_attributes.purchases.
-const today = () => new Date().toISOString().slice(0, 10);
-const purchases = computed(() =>
-  Array.isArray(attrs.value.purchases) ? attrs.value.purchases : []
-);
-const purchaseTotal = computed(() =>
-  purchases.value.reduce((sum, p) => sum + (Number(p.amount) || 0), 0)
-);
-const formatRM = value =>
-  `RM ${Number(value || 0).toLocaleString('en-MY', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-const newPurchase = ref({ date: today(), item: '', amount: '' });
-const showPurchaseForm = ref(false);
-
 // <input type="datetime-local"> works in local time without a zone.
 const toLocalInput = iso => {
   if (!iso) return '';
@@ -98,24 +82,6 @@ const onFollowUp = e =>
   });
 const onTier = e => save({ member_tier: e.target.value || null });
 const onBirthday = e => save({ birthday: e.target.value || null });
-
-const addPurchase = async () => {
-  const { date, item, amount } = newPurchase.value;
-  if (!item.trim()) return;
-  const entry = {
-    date: date || today(),
-    item: item.trim(),
-    amount: Number(amount) || 0,
-  };
-  const next = [entry, ...purchases.value].sort((a, b) =>
-    b.date.localeCompare(a.date)
-  );
-  await save({ purchases: next });
-  newPurchase.value = { date: today(), item: '', amount: '' };
-  showPurchaseForm.value = false;
-};
-const removePurchase = index =>
-  save({ purchases: purchases.value.filter((_, i) => i !== index) });
 
 onMounted(() => {
   if (!agents.value.length) store.dispatch('agents/get');
@@ -230,90 +196,6 @@ onMounted(() => {
           @change="onBirthday"
         />
       </label>
-    </div>
-    <div class="flex flex-col gap-1.5">
-      <div class="flex items-center justify-between">
-        <span class="text-xs text-n-slate-11">
-          {{ t('CONTACT_PANEL.CLIENT_INFO.PURCHASES') }}
-        </span>
-        <button
-          class="text-xs text-n-brand hover:underline"
-          @click="showPurchaseForm = !showPurchaseForm"
-        >
-          {{ t('CONTACT_PANEL.CLIENT_INFO.ADD_PURCHASE') }}
-        </button>
-      </div>
-      <p v-if="purchases.length" class="text-xs text-n-slate-12">
-        {{
-          t(
-            'CONTACT_PANEL.CLIENT_INFO.PURCHASE_SUMMARY',
-            { count: purchases.length, total: formatRM(purchaseTotal) },
-            purchases.length
-          )
-        }}
-      </p>
-      <p v-else-if="!showPurchaseForm" class="text-xs text-n-slate-10">
-        {{ t('CONTACT_PANEL.CLIENT_INFO.NO_PURCHASES') }}
-      </p>
-      <div
-        v-if="showPurchaseForm"
-        class="flex flex-col gap-1.5 p-2 rounded-lg bg-n-alpha-1"
-      >
-        <input
-          v-model="newPurchase.item"
-          type="text"
-          class="!mb-0 !h-8 !py-0"
-          :placeholder="t('CONTACT_PANEL.CLIENT_INFO.PURCHASE_ITEM')"
-          @keyup.enter="addPurchase"
-        />
-        <div class="grid grid-cols-2 gap-1.5">
-          <input
-            v-model="newPurchase.date"
-            type="date"
-            class="!mb-0 !h-8 !py-0"
-          />
-          <input
-            v-model="newPurchase.amount"
-            type="number"
-            min="0"
-            step="0.01"
-            class="!mb-0 !h-8 !py-0"
-            :placeholder="t('CONTACT_PANEL.CLIENT_INFO.PURCHASE_AMOUNT')"
-            @keyup.enter="addPurchase"
-          />
-        </div>
-        <button
-          class="h-7 text-xs font-medium rounded-md bg-n-brand text-white disabled:opacity-50"
-          :disabled="!newPurchase.item.trim()"
-          @click="addPurchase"
-        >
-          {{ t('CONTACT_PANEL.CLIENT_INFO.SAVE_PURCHASE') }}
-        </button>
-      </div>
-      <ul v-if="purchases.length" class="flex flex-col gap-1">
-        <li
-          v-for="(purchase, index) in purchases"
-          :key="`${purchase.date}-${index}`"
-          class="flex items-center gap-2 text-xs group"
-        >
-          <span class="text-n-slate-10 tabular-nums shrink-0">
-            {{ purchase.date }}
-          </span>
-          <span class="flex-1 truncate text-n-slate-12">
-            {{ purchase.item }}
-          </span>
-          <span class="tabular-nums text-n-slate-12">
-            {{ formatRM(purchase.amount) }}
-          </span>
-          <button
-            class="invisible text-n-slate-10 hover:text-n-ruby-11 group-hover:visible"
-            :title="t('CONTACT_PANEL.CLIENT_INFO.REMOVE_PURCHASE')"
-            @click="removePurchase(index)"
-          >
-            <span class="i-lucide-x size-3" />
-          </button>
-        </li>
-      </ul>
     </div>
   </div>
 </template>
