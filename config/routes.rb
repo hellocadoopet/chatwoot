@@ -238,6 +238,13 @@ Rails.application.routes.draw do
 
           get 'pipeline', to: 'pipeline#show'
           get 'sales_dashboard', to: 'sales_dashboard#show'
+          resources :whatsapp_broadcasts, only: [:index, :show, :create, :update, :destroy] do
+            collection { get :preview }
+            member do
+              post :start
+              post :pause
+            end
+          end
           patch 'pipeline/contacts/:contact_id', to: 'pipeline#update', as: :pipeline_contact
           resources :companies, only: [:index, :show, :create, :update, :destroy] do
             collection do
