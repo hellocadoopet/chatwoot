@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_10_25_000003) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_14_000001) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -578,6 +578,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_10_25_000003) do
     t.datetime "updated_at", null: false
     t.boolean "confirmed", default: false, null: false
     t.integer "hits", default: 0, null: false
+    t.decimal "price", precision: 10, scale: 2
+    t.integer "stock"
     t.index ["account_id"], name: "index_captain_products_on_account_id"
     t.index ["assistant_id", "shopee_item_id"], name: "idx_captain_products_on_assistant_shopee_item", unique: true, where: "(shopee_item_id IS NOT NULL)"
     t.index ["assistant_id"], name: "index_captain_products_on_assistant_id"

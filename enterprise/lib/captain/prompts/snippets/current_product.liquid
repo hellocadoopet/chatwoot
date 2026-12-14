@@ -3,7 +3,9 @@
 The customer is asking about this product:
 - Name: {{ current_product.name }}
 - Description: {{ current_product.description }}
-
+{% if current_product.facts != blank %}{{ current_product.facts }}
+Quote this price and stock exactly. If it is out of stock, say so and offer to let the customer know when it is back.
+{% endif %}
 Product context:
 {{ current_product.context }}
 

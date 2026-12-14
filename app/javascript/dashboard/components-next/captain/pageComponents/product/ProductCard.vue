@@ -28,6 +28,31 @@ const { t } = useI18n();
     </div>
     <div class="flex items-center flex-shrink-0 gap-3" @click.stop>
       <span
+        v-if="product.price !== null && product.price !== undefined"
+        class="text-xs tabular-nums text-n-slate-12"
+      >
+        {{
+          t('CAPTAIN.PRODUCTS.PRICE', {
+            price: Number(product.price).toFixed(2),
+          })
+        }}
+      </span>
+      <span
+        v-if="product.stock !== null && product.stock !== undefined"
+        class="px-2 py-0.5 text-xs rounded-md"
+        :class="
+          product.stock > 0
+            ? 'bg-n-teal-3 text-n-teal-11'
+            : 'bg-n-ruby-3 text-n-ruby-11'
+        "
+      >
+        {{
+          product.stock > 0
+            ? t('CAPTAIN.PRODUCTS.IN_STOCK', { n: product.stock })
+            : t('CAPTAIN.PRODUCTS.OUT_OF_STOCK')
+        }}
+      </span>
+      <span
         v-if="product.shopee_item_id"
         class="px-2 py-0.5 text-xs rounded-md bg-n-alpha-2 text-n-slate-11"
       >

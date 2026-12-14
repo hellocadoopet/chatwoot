@@ -56,7 +56,7 @@ class Captain::Conversation::DraftReplyJob < ApplicationJob
     run_options = Captain::Assistant::AgentRunnerService::RunOptions.new(
       source: Captain::Assistant::AgentRunnerService::DRAFT_SOURCE,
       responding_to_message_id: @responding_to_message_id,
-      runtime_configuration: { draft: true, current_product: product&.slice(:name, :description, :prompt, :context),
+      runtime_configuration: { draft: true, current_product: product&.ai_context,
                                retrieved_knowledge: retrieved&.to_markdown }
     )
     message_history = Captain::Conversation::MessageHistoryBuilderService.new(conversation: @conversation, draft: true).perform

@@ -10,7 +10,9 @@
 #  enabled        :boolean          default(TRUE), not null
 #  hits           :integer          default(0), not null
 #  name           :string           not null
+#  price          :decimal(10, 2)
 #  prompt         :text
+#  stock          :integer
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
 #  account_id     :bigint           not null
@@ -35,6 +37,21 @@ class Captain::Product < ApplicationRecord
 
   validates :name, presence: true
   validates :shopee_item_id, uniqueness: { scope: :assistant_id }, allow_blank: true
+  validates :price, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :stock, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
 
   scope :enabled, -> { where(enabled: true) }
+
+  # Price and stock as plain text for the AI; blank fields are left out (unknown, not zero).
+  def facts
+    lines = []
+    lines << "Price: RM #{format('%.2f', price)}" unless price.nil?
+    lines << (stock.to_i.positive? ? "Stock: #{stock} available" : 'Stock: out of stock') unless stock.nil?
+    lines.join("\n")
+  end
+
+  # What the AI is given about the product it is answering for.
+  def ai_context
+    { name: name, description: description, prompt: prompt, context: context, facts: facts }
+  end
 end

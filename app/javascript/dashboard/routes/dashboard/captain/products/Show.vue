@@ -34,6 +34,8 @@ const deleteDialog = ref(null);
 const form = reactive({
   name: '',
   shopee_item_id: '',
+  price: '',
+  stock: '',
   description: '',
   prompt: '',
   context: '',
@@ -73,6 +75,11 @@ const saveProduct = async () => {
       assistantId: assistantId.value,
       ...form,
       name: form.name.trim(),
+      // Empty means unknown, not zero.
+      price:
+        form.price === '' || form.price === null ? null : Number(form.price),
+      stock:
+        form.stock === '' || form.stock === null ? null : Number(form.stock),
     });
     useAlert(t('CAPTAIN.PRODUCTS.UPDATE.SUCCESS_MESSAGE'));
   } catch (error) {
@@ -111,6 +118,29 @@ watch(productId, loadProduct, { immediate: true });
           :placeholder="t('CAPTAIN.PRODUCTS.FORM.SHOPEE_ITEM_ID.PLACEHOLDER')"
           :disabled="!isAdmin"
         />
+        <div class="grid grid-cols-2 gap-4">
+          <Input
+            v-model="form.price"
+            type="number"
+            min="0"
+            step="0.01"
+            :label="t('CAPTAIN.PRODUCTS.FORM.PRICE.LABEL')"
+            :placeholder="t('CAPTAIN.PRODUCTS.FORM.PRICE.PLACEHOLDER')"
+            :disabled="!isAdmin"
+          />
+          <Input
+            v-model="form.stock"
+            type="number"
+            min="0"
+            step="1"
+            :label="t('CAPTAIN.PRODUCTS.FORM.STOCK.LABEL')"
+            :placeholder="t('CAPTAIN.PRODUCTS.FORM.STOCK.PLACEHOLDER')"
+            :disabled="!isAdmin"
+          />
+        </div>
+        <p class="-mt-2 text-xs text-n-slate-10">
+          {{ t('CAPTAIN.PRODUCTS.FORM.PRICE_STOCK_HINT') }}
+        </p>
         <TextArea
           v-model="form.description"
           :label="t('CAPTAIN.PRODUCTS.FORM.DESCRIPTION.LABEL')"

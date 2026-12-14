@@ -61,7 +61,7 @@ module Concerns::Agentable
     current_product = runtime_configuration.try(:dig, :current_product)
     return {} if current_product.blank?
 
-    { current_product: current_product.to_h.symbolize_keys.slice(:name, :description, :prompt, :context) }
+    { current_product: current_product.to_h.symbolize_keys.slice(:name, :description, :prompt, :context, :facts) }
   end
 
   def retrieved_knowledge_context(runtime_configuration)

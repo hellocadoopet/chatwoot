@@ -50,7 +50,7 @@ class Captain::Retrieval::LexicalRetriever
   end
 
   def product_entry(product)
-    body = [product.description, product.context, product.prompt].compact_blank.join("\n")
+    body = [product.facts, product.description, product.context, product.prompt].compact_blank.join("\n")
     entry(product, :product, product.name, body)
   end
 

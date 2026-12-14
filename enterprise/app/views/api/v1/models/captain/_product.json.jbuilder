@@ -5,6 +5,8 @@ json.description product.description
 json.prompt product.prompt
 json.context product.context
 json.shopee_item_id product.shopee_item_id
+json.price product.price&.to_f
+json.stock product.stock
 json.enabled product.enabled
 json.confirmed product.confirmed
 json.hits product.hits
