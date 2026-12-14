@@ -22,6 +22,9 @@ class TriggerScheduledItemsJob < ApplicationJob
 
     # Job to trigger pending executions
     AutomationRules::TriggerPendingExecutionsJob.perform_later
+
+    # Notify PICs whose contact follow-ups are due
+    Contacts::FollowUpRemindersJob.perform_later
   end
 end
 
