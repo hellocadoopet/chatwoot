@@ -505,7 +505,16 @@
         "CONFIRMED": "Confirmed (Captain prefers this product when answering)",
         "SAVE": "Save",
         "DELETE": "Delete",
-        "ADMIN_ONLY": "Only administrators can change products."
+        "ADMIN_ONLY": "Only administrators can change products.",
+        "PRICE": {
+          "LABEL": "Price (RM)",
+          "PLACEHOLDER": "e.g. 39.90"
+        },
+        "STOCK": {
+          "LABEL": "Stock",
+          "PLACEHOLDER": "e.g. 25"
+        },
+        "PRICE_STOCK_HINT": "The AI quotes this price and stock exactly. Leave a field empty if you don't want the AI to mention it; set stock to 0 when it's sold out."
       },
       "UPDATE": {
         "SUCCESS_MESSAGE": "Product saved.",
@@ -521,7 +530,10 @@
         "CONFIRM": "Delete",
         "SUCCESS_MESSAGE": "Product deleted.",
         "ERROR_MESSAGE": "Could not delete the product. Please try again."
-      }
+      },
+      "PRICE": "RM {price}",
+      "IN_STOCK": "{n} in stock",
+      "OUT_OF_STOCK": "Out of stock"
     },
     "NAME": "Captain",
     "HEADER_KNOW_MORE": "Know more",
@@ -1374,7 +1386,6 @@
         "SUCCESS_MESSAGE": "The document has been successfully deleted",
         "ERROR_MESSAGE": "There was an error deleting the document, please try again."
       },
-
       "OPTIONS": {
         "VIEW_DETAILS": "View details",
         "SYNC_NOW": "Refresh now",
