@@ -2,6 +2,7 @@ import { frontendURL } from '../../../helper/URLHelper';
 import ContactsIndex from './pages/ContactsIndex.vue';
 import ContactManageView from './pages/ContactManageView.vue';
 import PipelineIndex from './pipeline/PipelineIndex.vue';
+import SalesDashboardIndex from './salesDashboard/SalesDashboardIndex.vue';
 import { FEATURE_FLAGS } from '../../../featureFlags';
 
 const commonMeta = {
@@ -14,6 +15,12 @@ export const routes = [
     path: frontendURL('accounts/:accountId/pipeline'),
     name: 'contacts_dashboard_pipeline',
     component: PipelineIndex,
+    meta: commonMeta,
+  },
+  {
+    path: frontendURL('accounts/:accountId/sales-dashboard'),
+    name: 'contacts_sales_dashboard',
+    component: SalesDashboardIndex,
     meta: commonMeta,
   },
   {
