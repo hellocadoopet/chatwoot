@@ -107,6 +107,18 @@ class Shopee::Client
     post('/api/v2/sellerchat/send_message', to_id: to_id.to_i, message_type: 'image', content: { image_url: image_url })
   end
 
+  # One page of order numbers created in [time_from, time_to] (unix seconds, at most 15 days apart).
+  def order_list(time_from, time_to, cursor = '')
+    get('/api/v2/order/get_order_list', time_range_field: 'create_time', time_from: time_from, time_to: time_to,
+                                        page_size: 100, cursor: cursor)
+  end
+
+  # Details for up to 50 orders, with the buyer, total and items.
+  def order_details(order_sns)
+    get('/api/v2/order/get_order_detail', order_sn_list: order_sns.join(','),
+                                          response_optional_fields: 'buyer_user_id,buyer_username,total_amount,item_list')['order_list'] || []
+  end
+
   # Chat images must be hosted by Shopee: upload first, then send the returned url.
   def upload_image(file)
     path = '/api/v2/sellerchat/upload_image'
