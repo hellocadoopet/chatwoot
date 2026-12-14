@@ -3,6 +3,7 @@ class Internal::TriggerHourlyScheduledItemsJob < ApplicationJob
 
   def perform
     Channels::Whatsapp::HealthSyncSchedulerJob.perform_later
+    Shopee::OrderSyncJob.perform_later if Shopee::Client.configured?
   end
 end
 
