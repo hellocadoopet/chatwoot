@@ -67,10 +67,12 @@ function sessionFor(id, webhookUrl) {
 }
 
 // Chatwoot message -> Baileys content. Media is fetched by Baileys from the attachment URL.
-function outgoingContent({ type, text, url, caption, filename, mime_type }) {
+function outgoingContent({ type, text, url, caption, filename, mime_type, options }) {
   switch (type) {
     case 'text':
       return { text };
+    case 'poll':
+      return { poll: { name: text, values: options || [], selectableCount: 1 } };
     case 'image':
       return { image: { url }, caption };
     case 'video':

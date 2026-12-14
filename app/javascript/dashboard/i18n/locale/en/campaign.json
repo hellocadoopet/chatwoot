@@ -353,5 +353,70 @@
         "ERROR_MESSAGE": "There was an error. Please try again."
       }
     }
+  },
+  "WA_BROADCAST": {
+    "HEADER": "WhatsApp broadcasts (QR numbers)",
+    "DESCRIPTION": "Send one message to many customers from a WhatsApp number linked by QR code. It sends slowly on purpose (daily cap, random pauses, office hours) and pauses itself if WhatsApp starts rejecting messages, to keep the number from being banned.",
+    "NEW": "New broadcast",
+    "EMPTY": "No broadcasts yet.",
+    "NO_QR_INBOX": "No WhatsApp number linked by QR code yet. Add one in Settings → Inboxes first.",
+    "ERROR": "Something went wrong. Please try again.",
+    "START": "Start",
+    "RESUME": "Resume",
+    "PAUSE": "Pause",
+    "EDIT": "Edit",
+    "CANCEL": "Cancel",
+    "SAVE_DRAFT": "Save draft",
+    "CONFIRM_START": "Start sending \"{name}\"? Messages go out to real customers, a few per hour, until everyone is reached or you pause it.",
+    "CONFIRM_DELETE": "Delete \"{name}\"? Messages already sent stay in the conversations.",
+    "STATUS": {
+      "DRAFT": "Draft",
+      "RUNNING": "Sending",
+      "PAUSED": "Paused",
+      "COMPLETED": "Finished"
+    },
+    "TYPES": {
+      "TEXT": "Text",
+      "IMAGE": "Image",
+      "VIDEO": "Video",
+      "POLL": "Poll"
+    },
+    "PROGRESS": "{sent} sent · {failed} failed · {pending} waiting · {total} total",
+    "SAFETY_SUMMARY": "Max {cap}/day from this number ({today} sent today) · {min}–{max}s apart · {from}:00–{to}:00",
+    "WARM_ONLY_SHORT": "· past chats only",
+    "PAUSED_REASON": {
+      "PAUSED_BY_USER": "Paused by you.",
+      "NUMBER_NOT_LINKED": "Paused: this WhatsApp number is not linked. Scan the QR code in Settings → Inboxes, then press Resume.",
+      "TOO_MANY_FAILURES": "Paused: several messages in a row failed, which can mean WhatsApp is limiting this number. Wait a day before resuming."
+    },
+    "FORM": {
+      "NAME": "Broadcast name",
+      "NAME_PLACEHOLDER": "e.g. December promo",
+      "NUMBER": "Send from",
+      "TYPE": "Message type",
+      "IMAGE": "Image",
+      "VIDEO": "Video (keep it under 16 MB)",
+      "CURRENT_FILE": "Current file",
+      "MESSAGE": "Message",
+      "CAPTION": "Caption (optional)",
+      "QUESTION": "Poll question",
+      "OPTIONS": "Poll options",
+      "OPTION_N": "Option {n}",
+      "ADD_OPTION": "Add option",
+      "AUDIENCE": "Who receives it",
+      "NO_LABELS": "No labels yet: it will go to every contact allowed below.",
+      "AUDIENCE_HINT": "Pick labels to send only to contacts with any of them. Pick none to send to everyone.",
+      "WARM_ONLY": "Only customers who have messaged this number before (recommended)",
+      "COLD_WARNING": "Messaging people who never chatted with this number is the most common reason WhatsApp bans a number.",
+      "REACH": "Will reach {n} contacts, about {days} day(s) at this daily cap.",
+      "SAFETY": "Anti-ban safety",
+      "DAILY_CAP": "Max per day",
+      "MIN_DELAY": "Min pause (s)",
+      "MAX_DELAY": "Max pause (s)",
+      "MAX_FAILURES": "Pause after N failures",
+      "FROM_HOUR": "Send from",
+      "TO_HOUR": "Send until",
+      "SAFETY_HINT": "Malaysia time. The daily cap counts every broadcast from this number together. New numbers: start at 20–30 a day and raise slowly."
+    }
   }
 }

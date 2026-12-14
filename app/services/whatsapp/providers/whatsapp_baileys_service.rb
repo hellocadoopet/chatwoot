@@ -57,6 +57,15 @@ class Whatsapp::Providers::WhatsappBaileysService < Whatsapp::Providers::BaseSer
     Rails.logger.error "[WHATSAPP BAILEYS] Logout failed for channel #{whatsapp_channel.id}: #{e.message}"
   end
 
+  # Sends one broadcast message straight through the sidecar and returns the WhatsApp message id.
+  # Raises with the sidecar's error so the broadcast sender can count failures.
+  def send_broadcast(phone_number, payload)
+    response = HTTParty.post("#{session_url}/messages", headers: api_headers, body: payload.merge(to: phone_number).to_json, timeout: 60)
+    raise(error_message(response) || "HTTP #{response.code}") unless response.success?
+
+    response.parsed_response.dig('messages', 0, 'id') || raise('WhatsApp returned no message id')
+  end
+
   private
 
   def send_payload(phone_number, payload, message)

@@ -782,6 +782,11 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.WHATSAPP'),
           to: accountScopedRoute('campaigns_whatsapp_index'),
         },
+        {
+          name: 'WhatsApp QR broadcasts',
+          label: t('SIDEBAR.WHATSAPP_QR_BROADCASTS'),
+          to: accountScopedRoute('campaigns_whatsapp_qr_index'),
+        },
       ],
     },
     {

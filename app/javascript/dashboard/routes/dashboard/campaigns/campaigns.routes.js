@@ -6,6 +6,7 @@ import SMSCampaignsPage from './pages/SMSCampaignsPage.vue';
 import WhatsAppCampaignsPage from './pages/WhatsAppCampaignsPage.vue';
 import WhatsAppCampaignFormPage from './pages/WhatsAppCampaignFormPage.vue';
 import WhatsAppCampaignAnalyticsPage from './pages/WhatsAppCampaignAnalyticsPage.vue';
+import WhatsAppBroadcastsPage from './pages/WhatsAppBroadcastsPage.vue';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 
 const meta = {
@@ -58,6 +59,12 @@ const campaignsRoutes = {
           name: 'campaigns_whatsapp_index',
           meta,
           component: WhatsAppCampaignsPage,
+        },
+        {
+          path: 'whatsapp-qr',
+          name: 'campaigns_whatsapp_qr_index',
+          meta: { permissions: ['administrator'] },
+          component: WhatsAppBroadcastsPage,
         },
         {
           path: 'whatsapp/new',

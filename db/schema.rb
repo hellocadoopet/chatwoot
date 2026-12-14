@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_14_000001) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_14_000002) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1772,6 +1772,50 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_000001) do
     t.string "name"
     t.string "secret"
     t.index ["account_id", "url"], name: "index_webhooks_on_account_id_and_url", unique: true
+  end
+
+  create_table "whatsapp_broadcast_recipients", force: :cascade do |t|
+    t.bigint "whatsapp_broadcast_id", null: false
+    t.bigint "contact_id", null: false
+    t.string "phone", null: false
+    t.integer "status", default: 0, null: false
+    t.string "error"
+    t.bigint "message_id"
+    t.datetime "sent_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id"], name: "index_whatsapp_broadcast_recipients_on_contact_id"
+    t.index ["whatsapp_broadcast_id", "contact_id"], name: "idx_wa_broadcast_recipients_unique", unique: true
+    t.index ["whatsapp_broadcast_id", "status"], name: "idx_wa_broadcast_recipients_status"
+  end
+
+  create_table "whatsapp_broadcasts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.string "name", null: false
+    t.string "message_type", default: "text", null: false
+    t.text "content"
+    t.jsonb "poll_options", default: [], null: false
+    t.jsonb "label_names", default: [], null: false
+    t.boolean "warm_only", default: true, null: false
+    t.integer "daily_cap", default: 30, null: false
+    t.integer "min_delay_seconds", default: 45, null: false
+    t.integer "max_delay_seconds", default: 120, null: false
+    t.integer "send_from_hour", default: 9, null: false
+    t.integer "send_to_hour", default: 21, null: false
+    t.integer "max_consecutive_failures", default: 3, null: false
+    t.integer "status", default: 0, null: false
+    t.string "paused_reason"
+    t.string "run_token"
+    t.integer "sent_count", default: 0, null: false
+    t.integer "failed_count", default: 0, null: false
+    t.integer "skipped_count", default: 0, null: false
+    t.datetime "started_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_whatsapp_broadcasts_on_account_id"
+    t.index ["inbox_id"], name: "index_whatsapp_broadcasts_on_inbox_id"
   end
 
   create_table "working_hours", force: :cascade do |t|
