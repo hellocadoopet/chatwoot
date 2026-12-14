@@ -1,4 +1,6 @@
 <script setup>
+import { usePanelResize } from 'dashboard/composables/usePanelResize';
+import PanelResizeHandle from 'dashboard/components-next/resizable/PanelResizeHandle.vue';
 import { ref, unref, provide, computed, watch, onMounted } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter, useRoute } from 'vue-router';
@@ -903,16 +905,35 @@ watch(chatLists, () => {
 
 // Filters can be applied from outside the list, so clear the selection here.
 watch(appliedFilters, () => resetBulkActions());
+
+const listPanel = ref(null);
+const {
+  width: listWidth,
+  isResizing: isListResizing,
+  startResize: startListResize,
+  reset: resetListWidth,
+} = usePanelResize('conversation_list', { min: 260, max: 640, edge: 'right' });
 </script>
 
 <template>
   <div
+    ref="listPanel"
     class="flex flex-col flex-shrink-0 conversations-list-wrap bg-n-surface-1 relative"
     :class="[
       { hidden: !showConversationList },
       isOnExpandedLayout ? 'basis-full' : 'w-[340px] 2xl:w-[412px]',
     ]"
+    :style="
+      !isOnExpandedLayout && listWidth ? { width: `${listWidth}px` } : null
+    "
   >
+    <PanelResizeHandle
+      v-if="!isOnExpandedLayout"
+      edge="right"
+      :active="isListResizing"
+      @start="startListResize($event, listPanel)"
+      @reset="resetListWidth"
+    />
     <slot />
     <ChatListHeader
       :page-title="pageTitle"

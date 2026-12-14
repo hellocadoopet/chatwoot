@@ -243,5 +243,8 @@
   "COMMON": {
     "OR": "Or",
     "CLICK_HERE": "click here"
+  },
+  "PANEL_RESIZE": {
+    "HINT": "Drag to resize · double-click to reset"
   }
 }
