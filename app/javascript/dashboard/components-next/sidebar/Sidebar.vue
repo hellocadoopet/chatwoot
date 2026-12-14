@@ -651,6 +651,12 @@ const menuItems = computed(() => {
           activeOn: ['contacts_dashboard_pipeline'],
         },
         {
+          name: 'Sales dashboard',
+          label: t('SIDEBAR.SALES_DASHBOARD'),
+          to: accountScopedRoute('contacts_sales_dashboard'),
+          activeOn: ['contacts_sales_dashboard'],
+        },
+        {
           name: 'Segments',
           icon: 'i-lucide-group',
           label: t('SIDEBAR.CUSTOM_VIEWS_SEGMENTS'),

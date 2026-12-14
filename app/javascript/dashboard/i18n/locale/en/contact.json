@@ -767,5 +767,39 @@
     "PIC_ALL": "All PICs",
     "PIC_ME": "My customers",
     "TOTAL_SPENT": "Total spent"
+  },
+  "SALES_DASHBOARD": {
+    "HEADER": "Sales dashboard",
+    "DESCRIPTION_TEAM": "Chats waiting for a reply and sales for the whole team. Updates every minute.",
+    "DESCRIPTION_MINE": "Your chats waiting for a reply and sales from customers you are PIC of. Updates every minute.",
+    "REFRESH": "Refresh",
+    "ERROR": "Could not load the dashboard. Please refresh.",
+    "WAITING_TITLE": "Waiting for a reply",
+    "WAITING_TOTAL": "Chats waiting",
+    "UNASSIGNED": "Unassigned & waiting",
+    "OLDEST": "Oldest: {time}",
+    "BY_AGENT": "By team member",
+    "LONGEST_WAITING": "Longest waiting",
+    "ALL_REPLIED": "Nobody is waiting. Every chat has been replied to.",
+    "NOBODY": "Unassigned",
+    "OPEN_COUNT": "{n} open",
+    "WAITING_COUNT": "{n} waiting | {n} waiting",
+    "MINUTES": "{n}m",
+    "HOURS": "{h}h {m}m",
+    "DAYS": "{d}d {h}h",
+    "SALES_TITLE": "Sales",
+    "PERIODS": {
+      "TODAY": "Today",
+      "WEEK": "This week",
+      "MONTH": "This month",
+      "UNPAID": "Unpaid orders"
+    },
+    "ORDER_COUNT": "{n} order | {n} orders",
+    "DAILY": "Last 14 days",
+    "TODAY_LABEL": "Today",
+    "BY_PIC": "This month by PIC",
+    "NO_SALES": "No sales recorded this month yet.",
+    "NO_PIC": "No PIC",
+    "SALES_NOTE": "Sales come from purchase records in each customer's Purchase history. Paid, shipped and delivered orders count as sales; unpaid orders are shown separately."
   }
 }
