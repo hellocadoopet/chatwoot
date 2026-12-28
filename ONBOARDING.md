@@ -13,7 +13,7 @@ The repo's `CLAUDE.md` (a symlink to `AGENTS.md`) holds the deeper notes: archit
 | GitHub collaborator on `alezlam/chatwoot` | Alex | Clone, push, merge to `develop` |
 | Railway project **`chatwoot`** (workspace "hellocadoopet's Projects", login `hello@cadoopet.com`, Hobby plan) | Owner of that login | Deploys, logs, production variables (secrets live here), billing |
 | Supabase org **"aspoofer0224's Org"**, project **`chatwoot`** (`gksrosykxmeujexmwrpm`) | Alex | Database, Storage bucket, S3 keys |
-| Production Chatwoot login | A super admin, via `/super_admin` → Users | Test on https://web-production-14d91.up.railway.app |
+| Production Chatwoot login | A super admin, via `/super_admin` → Users | Test on https://ws.cadoopet.com |
 
 Secrets are **never** in the repo or in this doc. Read them from Railway variables once you have access. Alex keeps a copy of the Supabase `postgres` password and S3 keys in a password store.
 
@@ -138,7 +138,7 @@ All of these are already set in Railway. This table is for understanding them; t
 | `RAILS_ENV` | `production` | |
 | `NODE_ENV` | `production` | |
 | `RAILS_LOG_TO_STDOUT` | `true` | |
-| `FRONTEND_URL` | `https://web-production-14d91.up.railway.app` (change when a custom domain is added). WhatsApp Web inboxes register `<FRONTEND_URL>/webhooks/whatsapp/<number>` with the sidecar when linked, so after changing it re-link (or restart) each number | |
+| `FRONTEND_URL` | `https://ws.cadoopet.com` (custom domain since 2026-12-28, DNS at Namecheap; `web-production-14d91.up.railway.app` still opens). Set on `web` and `worker`. WhatsApp Web inboxes register `<FRONTEND_URL>/webhooks/whatsapp/<number>` with the sidecar when linked, so after changing it re-link (or restart) each number | |
 | `ENABLE_ACCOUNT_SIGNUP` | `false` | |
 | `SECRET_KEY_BASE` | random 128-hex | ✅ |
 | `DATABASE_URL` | Supabase **session pooler** as role `chatwoot_app`: `postgres://chatwoot_app.gksrosykxmeujexmwrpm:<pw>@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&schema_search_path=chatwoot,extensions` | ✅ |
