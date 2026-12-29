@@ -1,6 +1,6 @@
 # Draft mode: writes one reply draft per conversation for a human to review. It never creates a message,
 # never hands off and never changes the conversation, so a failure only means there is no draft.
-# The agents run only on the account's ChatGPT connection; without a usable one there is no draft.
+# The agents run on DeepSeek when its key is saved, else only on the account's ChatGPT connection; without either there is no draft.
 class Captain::Conversation::DraftReplyJob < ApplicationJob
   # generate_response rescues its own errors; these can come from the message history build outside it.
   retry_on ActiveStorage::FileNotFoundError, attempts: 3, wait: 2.seconds
@@ -12,7 +12,7 @@ class Captain::Conversation::DraftReplyJob < ApplicationJob
     @responding_to_message_id = responding_to_message_id
 
     return if superseded?
-    return unless chatgpt_ready?
+    return unless Captain::Deepseek.enabled? || chatgpt_ready?
 
     product = Captain::Products::MatchService.new(conversation: conversation, assistant: assistant).perform
     retrieved = retrieve(product)
