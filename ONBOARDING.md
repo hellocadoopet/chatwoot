@@ -13,7 +13,7 @@ The repo's `CLAUDE.md` (a symlink to `AGENTS.md`) holds the deeper notes: archit
 | GitHub collaborator on `alezlam/chatwoot` | Alex | Clone, push, merge to `develop` |
 | Railway project **`chatwoot`** (workspace "hellocadoopet's Projects", login `hello@cadoopet.com`, Hobby plan) | Owner of that login | Deploys, logs, production variables (secrets live here), billing |
 | Supabase org **"aspoofer0224's Org"**, project **`chatwoot`** (`gksrosykxmeujexmwrpm`) | Alex | Database, Storage bucket, S3 keys |
-| Production Chatwoot login | A super admin, via `/super_admin` → Users | Test on https://web-production-14d91.up.railway.app |
+| Production Chatwoot login | A super admin, via `/super_admin` → Users | Test on https://ws.cadoopet.com |
 
 Secrets are **never** in the repo or in this doc. Read them from Railway variables once you have access. Alex keeps a copy of the Supabase `postgres` password and S3 keys in a password store.
 
@@ -138,7 +138,7 @@ All of these are already set in Railway. This table is for understanding them; t
 | `RAILS_ENV` | `production` | |
 | `NODE_ENV` | `production` | |
 | `RAILS_LOG_TO_STDOUT` | `true` | |
-| `FRONTEND_URL` | `https://web-production-14d91.up.railway.app` (change when a custom domain is added). WhatsApp Web inboxes register `<FRONTEND_URL>/webhooks/whatsapp/<number>` with the sidecar when linked, so after changing it re-link (or restart) each number | |
+| `FRONTEND_URL` | `https://ws.cadoopet.com` (custom domain since 2026-12-28, DNS at Namecheap; `web-production-14d91.up.railway.app` still opens). Set on `web` and `worker`. WhatsApp Web inboxes register `<FRONTEND_URL>/webhooks/whatsapp/<number>` with the sidecar when linked, so after changing it re-link (or restart) each number | |
 | `ENABLE_ACCOUNT_SIGNUP` | `false` | |
 | `SECRET_KEY_BASE` | random 128-hex | ✅ |
 | `DATABASE_URL` | Supabase **session pooler** as role `chatwoot_app`: `postgres://chatwoot_app.gksrosykxmeujexmwrpm:<pw>@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&schema_search_path=chatwoot,extensions` | ✅ |
@@ -170,6 +170,7 @@ Managed by Railway (`REDIS_URL`, `REDISHOST`, `REDISPORT`, `REDISUSER`, `REDISPA
 
 | Setting | Where | Notes |
 | --- | --- | --- |
+| `CAPTAIN_DEEPSEEK_API_KEY` (+ `CAPTAIN_DEEPSEEK_MODEL`, default `deepseek-flash`) | `/super_admin/app_config?config=captain` | When set, DeepSeek writes drafts, auto-replies and reply suggestions, ahead of ChatGPT and OpenAI. Applies without a restart; clear it to go back |
 | `CAPTAIN_OPEN_AI_API_KEY` (+ `CAPTAIN_OPEN_AI_MODEL`, `CAPTAIN_OPEN_AI_ENDPOINT`) | `/super_admin/app_config?config=captain` | Needed for AI **auto** replies. Drafts run on the ChatGPT plan connection (AI Studio → Settings → Connect ChatGPT) and don't use it |
 
 ---
@@ -225,7 +226,7 @@ Check status and logs: `railway status`, `railway logs --service <name>`.
 - **Hidden-number contacts** (`LI.<id>`): WhatsApp can send a customer's messages from a hidden id instead of their number. For every number we chat with, the sidecar asks WhatsApp for its hidden id and Chatwoot merges the two contacts and folds their threads (#14). A hidden id whose number we've never chatted with can't be resolved (WhatsApp answers number → id, never id → number); it keeps the `LI.` label until the customer shares a name or number.
 - **No new WhatsApp messages, sidecar logs silent:** the number was logged out (WhatsApp unlinks a device when the phone stays offline for about 14 days, or someone removes it under Linked devices). Re-scan the QR in the inbox settings; the inbox and its history stay. Messages received while logged out don't come back beyond the 30-day history import.
 - **Unofficial API**: WhatsApp can ban numbers used for bulk or automated sending. Test with spare numbers.
-- **AI replies per person:** the contact panel's **AI auto-reply** picks Default (the assistant's mode, drafts today), On (Captain replies by itself) or Off (drafts only) for that one person (#15). Test auto-reply by turning it On for a spare test number only. On needs `CAPTAIN_OPEN_AI_API_KEY`.
+- **AI replies per person:** the contact panel's **AI auto-reply** picks Default (the assistant's mode, drafts today), On (Captain replies by itself) or Off (drafts only) for that one person (#15). Test auto-reply by turning it On for a spare test number only. On needs `CAPTAIN_DEEPSEEK_API_KEY` or `CAPTAIN_OPEN_AI_API_KEY`.
 - First production deploy on an empty database: `worker` crashes until `web`'s pre-deploy has created the tables. Redeploy `worker` after.
 
 ---

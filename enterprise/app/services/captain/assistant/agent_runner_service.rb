@@ -151,6 +151,9 @@ class Captain::Assistant::AgentRunnerService
     if draft?
       assistant_agent = draft_agent(assistant_agent)
       scenario_agents = scenario_agents.map { |scenario_agent| draft_agent(scenario_agent) }
+    elsif llm_agent_options.present?
+      assistant_agent = assistant_agent.clone(**llm_agent_options)
+      scenario_agents = scenario_agents.map { |scenario_agent| scenario_agent.clone(**llm_agent_options) }
     end
 
     assistant_agent.register_handoffs(*scenario_agents) if scenario_agents.any?
@@ -163,7 +166,8 @@ class Captain::Assistant::AgentRunnerService
     agent = @assistant.agent
     agent.clone(
       instructions: ->(context) { @assistant.agent_instructions(context, prompt_template: 'copilot_reply_suggestion') },
-      tools: agent.tools.select { |tool| available_in_reply_suggestion?(tool) }
+      tools: agent.tools.select { |tool| available_in_reply_suggestion?(tool) },
+      **llm_agent_options
     )
   end
 
@@ -184,20 +188,27 @@ class Captain::Assistant::AgentRunnerService
     )
   end
 
-  # Draft runs use only the owner's ChatGPT plan (ruby_llm provider :chatgpt), never the OpenAI API.
-  # Other runs keep each agent's own provider. The response rewriter reads this too.
+  # DeepSeek, when its key is saved, writes every reply. Otherwise draft runs use only the owner's ChatGPT plan
+  # (ruby_llm provider :chatgpt), never the OpenAI API, and other runs keep each agent's own provider.
+  # The response rewriter reads this too.
   def llm_agent_options
-    return {} unless draft?
+    @llm_agent_options ||= if Captain::Deepseek.enabled?
+                             Captain::Deepseek.agent_options
+                           elsif draft?
+                             chatgpt_agent_options
+                           else
+                             {}
+                           end
+  end
 
-    @llm_agent_options ||= begin
-      connection = @assistant.account.captain_chatgpt_connection
-      raise Captain::Chatgpt::AuthError.new(type: 'not_connected', message: 'ChatGPT is not connected for this account') unless connection&.connected?
+  def chatgpt_agent_options
+    connection = @assistant.account.captain_chatgpt_connection
+    raise Captain::Chatgpt::AuthError.new(type: 'not_connected', message: 'ChatGPT is not connected for this account') unless connection&.connected?
 
-      {
-        provider: :chatgpt, model: connection.model, assume_model_exists: true,
-        params: { chatgpt_connection_id: connection.id }, headers: { 'session-id': SecureRandom.uuid }
-      }
-    end
+    {
+      provider: :chatgpt, model: connection.model, assume_model_exists: true,
+      params: { chatgpt_connection_id: connection.id }, headers: { 'session-id': SecureRandom.uuid }
+    }
   end
 
   def draft_tool_classes

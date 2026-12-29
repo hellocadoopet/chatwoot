@@ -76,6 +76,8 @@ const isVisible = computed(
   () =>
     isAdmin.value &&
     uiFlags.value.loaded &&
+    // DeepSeek writes the replies, so ChatGPT does not matter.
+    !connection.value.deepseek_enabled &&
     hasAssistant.value &&
     !!message.value
 );
